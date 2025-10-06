@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropdown Navbar</title>
+  <style>
+   body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Navbar container */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #7c2e47;
+      border-bottom: 1px solid #dbd3d3;
+      z-index: 1000;
+    }
+
+    /* Menu items */
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li {
+      position: relative;
+      margin: 0 20px;
+    }
+
+    .navbar ul li a {
+      text-decoration: none;
+      color: #f4f0f0;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 15px 5px;
+      display: block;
+     
+    }
+
+    /* Green underline hover effect */
+    .navbar ul li a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      background: #cbf6cb;
+      width: 0;
+      transition: width 0.3s;
+      margin-top: 3px;
+    }
+
+    .navbar ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown menu */
+    .navbar ul li ul {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      display: none;
+      min-width: 180px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      padding: 0;
+      z-index: 1000;
+    }
+
+    .navbar ul li ul li {
+      margin: 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .navbar ul li ul li a {
+      padding: 10px;
+      font-weight: normal;
+      color: #333;
+    }
+
+    .navbar ul li:hover ul {
+      display: block;
+    }
+
+  .slideshow-container {
+    position: relative;
+    max-width: 100%;
+    height: 600px;
+    overflow: hidden;
+  }
+
+  .slideshow-container img {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    animation: fade 25s infinite;
+  }
+
+  /* 5 slides → 5 delays */
+  .slide:nth-child(1) { animation-delay: 0s; }
+  .slide:nth-child(2) { animation-delay: 5s; }
+  .slide:nth-child(3) { animation-delay: 10s; }
+  .slide:nth-child(4) { animation-delay: 15s; }
+  .slide:nth-child(5) { animation-delay: 20s; }
+
+  @keyframes fade {
+    0% { opacity: 0; }
+    8% { opacity: 1; }
+    20% { opacity: 1; }
+    28% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* Dots container */
+  .dots {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 4px;
+    background-color: #bbb;
+    border-radius: 50%;
+    display: inline-block;
+    animation: dotfade 25s infinite;
+  }
+
+  /* 5 dots → 5 delays */
+  .dot:nth-child(1) { animation-delay: 0s; }
+  .dot:nth-child(2) { animation-delay: 5s; }
+  .dot:nth-child(3) { animation-delay: 10s; }
+  .dot:nth-child(4) { animation-delay: 15s; }
+  .dot:nth-child(5) { animation-delay: 20s; }
+
+  @keyframes dotfade {
+    0%, 20% { background-color: #fbfdfb; } 
+    21%, 100% { background-color: #bbb; }
+  }
+
+  .table1{
+    border-collapse: collapse;
+    width: 90%;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 8px 55px rgba(0,0,0,0.1);
+  }
+
+  #heading{
+    background-color: #7c2e47;
+    color: white;
+    text-align: center;
+    font-size: 20px;
+  }
+
+  .link{
+    text-align: center;
+    font-weight: bold;
+    font-size: 30px;
+  }
+
+  footer {
+    background-color:#646061 ;
+    color: white;
+    padding: 40px 20px;
+    margin-top: 40px;
+  }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#">Plan Your Trip</a>
+        <ul>
+          <li><a href="#">How to Reach</a></li>
+          <li><a href="#">Travel Tips</a></li>
+          <li><a href="#">Tour Operators</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Destinations</a>
+        <ul>
+          <li><a href="#">Nature</a></li>
+          <li><a href="#">Heritage</a></li>
+          <li><a href="#">Wildlife</a></li>
+          <li><a href="#">Spirituality</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Experiences</a>
+        <ul>
+          <li><a href="#">Adventure</a></li>
+          <li><a href="#">Culture</a></li>
+          <li><a href="#">Festivals</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Accommodation</a></li>
+      <li><a href="#">Travel Agents</a></li>
+      <li><a href="#">Packages</a></li>
+      <li><a href="#">Events</a></li>
+    </ul>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search...">
+    </div>
+  </nav>
+
+
+
+<!-- Slideshow -->
+<div class="slideshow-container">
+
+  <div class="slide fade">
+    <img src="photo/pho1.webp" alt="Slide 1">
+  </div>
+
+  <div class="slide fade">
+    <img src="photo/pho5.jpg" alt="Slide 2">
+  </div>
+
+  <div class="slide fade">
+    <img src="photo/pho3.webp" alt="Slide 3">
+  </div>
+
+  <div class="slide fade">
+    <img src="photo/pho4.webp" alt="Slide 4">
+  </div>
+
+    <div class="slide fade">
+    <img src="photo/pho2.avif" alt="Slide 5">
+  </div>
+
+   <!-- Dots -->
+  <div class="dots">
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+</div>
+
+<br><br><br><br><br>
+
+<table width="100%" border:0>
+    <tr>
+      <td><h1>Madhya Pradesh Tourism</h1></td>
+    </tr>
+  </table>
+
+
+<br><br><br><br><br>
+<table border="1" cellpadding="10" cellspacing="0" width="100%" class="table1">
+    <tr id="heading">
+      <th>ID</th>
+      <th>City/State</th>
+      <th>Company Name</th>
+      <th>Agent Name</th>
+      <th>Category</th>
+      <th>Contact Details</th>
+    </tr>
+
+    <tr>      <td>01</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>02</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    <tr>
+      <td>03</td>
+      <td>Coimbatore, TN</td>
+      <td>Southern Routes</td>
+      <td>Arun Kumar</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9988776655<br>Email: arun@southernroutes.in</td>
+    </tr>     
+       <tr>
+      <td>04</td>
+      <td>delhi</td>
+      <td>madhubhan resrts</td>
+      <td>Anuj sharma</td>
+      <td>adventure operator</td>
+      <td>ph: 9999987657 <br> Email: anuj00@gmail.com</td>
+    </tr>
+
+    <tr>      <td>05</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>06</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    <tr>
+      <td>07</td>
+      <td>Coimbatore, TN</td>
+      <td>Southern Routes</td>
+      <td>Arun Kumar</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9988776655<br>Email: arun@southernroutes.in</td>
+    </tr>     
+       <tr>
+      <td>08</th>
+      <td>mumbai</td>
+      <td>mumbai explore</td>
+      <td>ravi shaah</td>
+      <td>tour agency</td>
+      <td>2345678976</td>
+    </tr>
+
+    <tr>      <td>09</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Coimbatore, TN</td>
+      <td>Southern Routes</td>
+      <td>Arun Kumar</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9988776655<br>Email: arun@southernroutes.in</td>
+    </tr> 
+    <tr>
+      <td>12</th>
+      <td>bhopal</td>
+      <td>aanya tour& travel</td>
+      <td> anjesh kurmi</td>
+      <td>tour operator</td>
+      <td>0987234512</td>
+    </tr>
+
+    <tr>      <td>13</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Coimbatore, TN</td>
+      <td>Southern Routes</td>
+      <td>Arun Kumar</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9988776655<br>Email: arun@southernroutes.in</td>
+    </tr>     
+      <tr>
+      <td>16</td>
+      <td>khurai</td>
+      <td>jyoti travel</td>
+      <td>suraj singh</td>
+      <td>tour operater</td>
+      <td>6547839201</td>
+    </tr>
+
+    <tr>      <td>17</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Coimbatore, TN</td>
+      <td>Southern Routes</td>
+      <td>Arun Kumar</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9988776655<br>Email: arun@southernroutes.in</td>
+    </tr>     
+        <tr>
+      <td>20</th>
+      <td>Umariya</td>
+      <td>mansi travels</td>
+      <td>ravindra joshi</td>
+      <td>travels </td>
+      <td>9876543210</td>
+    </tr>
+
+    <tr>      <td>21</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>Coimbatore, TN</td>
+      <td>Southern Routes</td>
+      <td>Arun Kumar</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9988776655<br>Email: arun@southernroutes.in</td>
+    </tr>     
+         <tr>      <td>24</td>
+      <td>Bhopal, MP</td>
+      <td>Global Travels</td>
+      <td>Ravi Sharma</td>
+      <td>Tour Operator</td>
+      <td>Ph: 9876543210<br>Email: ravi@globaltravels.com</td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>Indore, MP</td>
+      <td>Indore Explorer</td>
+      <td>Meena Joshi</td>
+      <td>Travel Agency</td>
+      <td>Ph: 9123456780<br>Email: meena@indoreexplorer.com</td>
+    </tr>
+    </table>
+
+    <br><br><br>
+<div class="link">
+
+<a href="http://127.0.0.1:5500/my_next_trip.html">See MY Next Trip......,</a>
+
+<a href="http://127.0.0.1:5500/manymore1.html">Many More......</a>
+
+<a href="http://127.0.0.1:5500/form3.html">Consert......,</a>
+
+<div class="logo">
+
+<a href="https://www.linkedin.com/feed/"><img src="photo/linkedin.png" alt="linkedin" id="l" width="40" height="40"></a>
+<a href="https://x.com/"></a><img src="photo/twitter.png" alt="X imag" id="m"width="40" height="40"></a>
+<a href="https://github.com/AanyaDubey16"></a><img src="photo/github.png" alt="github" id="n"width="40" height="40"></a>
+
+        </div>
+
+</div>
+
+  <footer>
+  <table width="100%" border:0 cellpadding="10">
+    <tr>
+      
+      <td valign="top" width="30%">
+        <h3> HOTEL AND RESTRO </h3>
+        <ul>
+          <li>Taj hotel</li>
+          <li>The oberoi group</li>
+          <li>Marriott</li>
+          <li>Hyatt</li>
+          <li>Four seasons</li>
+          <li>Indian accent</li>
+          <li>Avartana</li> <br> 
+          
+        </ul>
+      </td>
+
+      
+      <td valign="top" width="40%">
+        <h3>EXPLORE</h3>
+        <ul>
+          <li>Nature</li>
+          <li>heritage</li>
+          <li>wildlife</li>
+          <li>spiruality</li>
+          
+          
+        </ul>
+      </td>
+      <td valign="top" width="30%">
+        <h3>Help & Support</h3>
+        <p><strong>Contact:</strong>9988776589</p>
+        <p><strong>Timings:</strong><br>
+          Monday to Friday: 11AM – 6 PM<br>
+          Saturday: 12AM – 2 PM<br>
+          Sunday: Closed
+        </p>
+        <p>Email: traval23@gmail.com</p>
+        <p><strong>Website:</strong> <a href="https://www.incredibleindia.org">Incredible India Tourist Info</a></p>
+         <a href="//www.mptourism.com/">Mptourism</a>
+        </p>
+      </td>
+    </tr>
+  </table>
+</footer>
+
+</body>
+</html>
+

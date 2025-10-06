@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <a href="http://127.0.0.1:5500/index.html">Home</a>  
+</head>
+<body>
+
+    <style>
+        body {     
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px; 
+  background-image: url("photo/bg.jpg");  
+  background-size: cover;      
+  background-repeat: no-repeat; 
+  background-attachment: fixed; 
+  background-position: center;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+form {
+  width: 50%;
+  margin: auto;
+  background: rgb(171, 202, 219);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+fieldset {
+  border: 2px solid #000000;
+  padding: 15px;
+  border-radius: 5px;
+}
+
+legend {
+  font-weight: bold;
+  color: #000000;
+}
+
+label {
+  font-weight: bold;
+}
+
+input, textarea, select {
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+input[type="submit"], input[type="reset"] {
+  background: #222593;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+input[type="submit"]:hover, input[type="reset"]:hover {
+  background: #0c0c0c;
+}
+
+footer {
+    font-size: larger;
+    text-align: center;
+}
+</style>  
+<h1>Luckky Draw</h1>
+<form id="luckyForm">
+<fieldset>
+
+<legend> Registration detalis</legend>
+<br><lable>Enter your gender</lable><br>
+<input type="radio" value="mr.">Mr.
+<input type="radio" value="mrs.">Mrs.
+<input type="radio" value="ms.">Ms.
+</lable>
+
+<br><br>
+
+    
+Enter your first name  <input type="text" name="name" minllength="4">
+<br><br>
+Enter your last name   <input type="text" name="lname">
+<br><br>
+
+<lable>date of birth</lable>
+<input type="date" name="date">
+<br><br>
+
+
+Enter your address <textarea></textarea>
+<br><br>
+
+Enter your gmail   <input type="text" name="gmail" required>
+<br><br>
+
+<select id="state" name="state">
+<option value="">select state</option>
+<optgroup label="Madhya Pradesh">
+<option>Bhopal</option>
+<option>Indore</option>
+</optgroup>
+<option value="b">Rajasthan</option>
+<option value="c">chhattisgar</option>
+<option value="d">himachal pradesh</option>
+<option value="e">utter Pradesh </option>
+</select>
+<br><br>
+
+city <input type="text" name="City">
+<br><br>
+
+<br><br>
+Mobile number <input type="number" name="number">
+<br><br>
+
+<input type="submit" value="submit">
+<input type="reset" value="reset">
+
+</fieldset>
+</form>
+<br><br><br>
+<footer>
+    <marquee behavior="alternate" direction="right" scrollamount="8" loop="infinite">
+   🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉 🎉 Welcome to Lucky Draw! 🎉
+</marquee>
+</footer>
+
+<script>
+const form = document.getElementById("luckyForm");
+
+form.onsubmit = function () {
+  alert("Form submitted successfully!");
+  return false; // stop actual submission
+};
+
+form.onreset = function () {
+  alert("Do you want to reset the form?");
+};
+</script>>
+
+</body>
+</html>
+
+
+
